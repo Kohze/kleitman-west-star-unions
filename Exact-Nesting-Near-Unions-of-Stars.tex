@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Exact nesting near unions of stars in the Kleitman-West problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Nesting near unions of stars}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-30pt}\bfseries\color{ink}Exact nesting near unions of stars\\in the Kleitman--West problem}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\U_D$ consist of all $r$-sets meeting a given $d$-set $D$.
+For each fixed $r\ge2$ and all $1\le d\le c_r n$ we give an
+explicit window of radius $\delta_r n^{r-1}$ around $|\U_D|$ in
+which every family maximizing the number of adjacent pairs is
+nested with such a union. Each replacement needed to achieve nesting
+costs at least $n/20$ edges in the deficit. The proof uses the first
+two nonzero Laplacian eigenvalues, then deletes groups by prescribing
+letters at a scale set by the smaller error family. It allows $d$ to grow
+linearly with $n$. As an application, at each fixed rank at least
+four we obtain an infinite sequence of sizes where the best signed
+lexicographic order loses exactly $n-r-7$ edges.
+\end{abstract}
+
+\section{The nesting estimate}
+In the Johnson graph $J(n,r)$ two $r$-sets are adjacent if one
+exchange takes one to the other. Write $e(X)$ for the number of
+edges induced by $X$, $\av(X)=2e(X)/|X|$ for its average degree
+when nonempty, and $M(n,r,m)$ for the maximum edge count at size $m$.
+A star at a point consists of all sets containing that point.
+Let
+\[
+ \U_D=\{x\in\set{[n]}r:x\cap D\ne\varnothing\},\qquad
+ u_d=\binom nr-\binom{n-d}r\quad (|D|=d).
+\]
+Say a family is nested with $\U_D$ if either contains the other.
+For any $X$ define
+\[
+ T_d(X)=\min_{|D|=d}\min\big\{|\U_D\setminus X|,\ |X\setminus\U_D|\big\}.
+\]
+This is the minimum number of replacements of one member by one
+nonmember needed to reach a nested family at the same size.
+
+The following small constants make the range explicit. Set
+\[
+ \rho=\frac1{32r},\qquad \eta=\frac1{64r\,2^r},\qquad
+ \xi=\frac1{r!}\left(\frac{\eta\rho}{2r}\right)^r,\qquad
+ \delta_r=\frac{\xi^2}{2^{2r+12}r^2}.
+\]
+\begin{theorem}\label{main}
+Let $r\ge2$, $d\ge1$ and $n\ge 2^{16}r^6(d+1)$.
+If $m=|X|$ satisfies $|m-u_d|\le\delta_r n^{r-1}$, then
+\[
+ M(n,r,m)-e(X)\ \ge\ \frac{n}{20}T_d(X).
+\]
+Consequently every optimizer is nested with some $\U_D$.
+At $m=u_d$ the only optimizers are the unions themselves.
+\end{theorem}
+The constants are conservative. At fixed rank the result applies,
+in particular, to $d=o(n)$ and $|m-u_d|=o(n^{r-1})$. The
+hypotheses also give finite tests for varying rank. The proof of
+Theorem~\ref{main} is self-contained.
+
+\paragraph{Related results.}
+The Kleitman--West problem asks for $M$ and the extremal families.
+Zeng \cite{Zeng} determines the leading asymptotic uniformly in
+size at fixed rank. Our concern here is exact structure within
+a window, including changes by one word. Das, Gan and Sudakov
+\cite[Theorem 1.8]{DGS} give exact values for a fixed number of
+initial rows at fixed rank, which we use only in the application.
+Their rows for this problem prescribe $r-1$ letters. The stars
+forming $\U_D$ each prescribe one. The concentration on individual
+coordinates in the proof is related to approximation by degree-one
+functions on a slice, as studied by Filmus \cite{FKN}. We give the
+elementary spectral estimates needed for the particular cutoff here.
+
+\paragraph{The complementary statement.}
+Complementation of the vertex family preserves the deficit since
+the graph is regular. It also exchanges the two kinds of errors.
+Thus the same estimate holds around the complete family on $n-d$
+letters. In particular with $N=\binom{n-d}r$, $0\le s\le
+\delta_r n^{r-1}$ and $m=N-s$ feasible, writing $P=r(n-d-r)$,
+\[
+ M(n,r,N-s)=NP/2-Ps+M(n-d,r,s).
+\]
+The deleted family inside the complete family must itself maximize
+its induced edge count. This follows by counting the incident edges.
+
+\section{A coarse estimate using the star densities}
+Let $V=\binom nr$, $S=\binom{n-1}{r-1}$ and $p=(r-1)n$.
+For a family $Z$ let $q_i(Z)$ be the fraction of the $S$ words
+containing $i$ that belong to $Z$.
+
+\begin{lemma}\label{diffuse}
+Under the dimension bound of Theorem~\ref{main}, suppose
+$0<\mu=|Z|/V\le 1/(2^{14}r^4)$ and every $q_i(Z)\le1/2$.
+Then $\av(Z)\le p-n/4$.
+\end{lemma}
+\begin{proof}
+Use uniform probability on the full slice. Write $f=1_Z$ and
+$P_1f$ for the orthogonal projection onto centered linear functions
+of the membership bits. The graph Laplacian acts on this space
+with eigenvalue $n$, and off constants and this space its eigenvalues
+are at least $2(n-1)$. Indeed let $f_A$ indicate containment of
+a fixed $k$-set. Direct exchange counting gives
+\[
+ \mathcal L f_A=k(n+1-k)f_A-(r-k+1)\sum_{i\in A} f_{A\setminus\{i\}}.
+\]
+The spans for successive $k=0,\ldots,r$ are nested by summing
+over extensions. They end at the full space. Self-adjointness gives
+the stated eigenvalues on successive orthogonal differences.
+
+Abbreviate $q_i=q_i(Z)$. Sampling without replacement gives
+\[
+ P_1 f(x)=\frac{n-1}{n-r}\sum_{i\in x}(q_i-\mu),\qquad
+ \frac{\|P_1f\|_2^2}{\mu}
+ =\frac{n-1}{n-r}\left(\mathbb E_{x\in Z}\sum_{i\in x}q_i-r\mu\right).
+\]
+For the first identity the right side is centered and has conditional
+mean $q_i-\mu$ when $i\in x$, which verifies orthogonality.
+The second follows by taking the inner product with $f$.
+
+Let $B=\{i:q_i\ge1/(16r)\}$. Since $\sum q_i=n\mu$, one has
+$|B|\le16rn\mu$. On a word $x$ put $k=|x\cap B|$.
+The sum of its $q_i$ is at most $1/16+1/2+\binom k2$.
+Averaging on $Z$ bounds the last term by
+$\binom r2 (16r\mu)^2/\mu\le1/128$ by comparison with the full
+slice. Thus $\|P_1f\|_2^2\le 3\mu/5$.
+The boundary per word is consequently at least
+\[
+ \frac{\langle f,\mathcal L f\rangle}{\mu}
+ \ge 2(n-1)(1-\mu)-(n-2)3/5\ge 5n/4.
+\]
+Subtract from the degree $r(n-r)$ to conclude.
+\end{proof}
+
+Set $D=\{i:q_i(X)>1/2\}$, $k=|D|$, $H=\U_D\setminus X$ and
+$Y=X\setminus\U_D$. Write $T=|H|+|Y|$, $s=|m-u_d|$. We claim
+\begin{equation}\label{coarse}
+ 2(M(n,r,m)-e(X))\ge nT/5-3rns .
+\end{equation}
+First $s\le S/(100r)$ from the definition of $\delta_r$ and
+$S\ge(n/2)^{r-1}/(r-1)!$. Thus $k\le2rm/S\le2r(d+1)$.
+Every star contains at most half its members in $Y$. The same
+holds for $H$ on $D$, and off $D$ the fraction is at most
+$k(r-1)/(n-1)$ by the union bound. Both densities are at most
+$2r^2(d+1)/n$, so Lemma~\ref{diffuse} applies when nonempty.
+
+Every word of $\U_D$ has at least $(r-1)(n-r)$ neighbors there.
+An exterior word has at most $rk$ neighbors inside. Hence
+\[
+ 2e(X)\le 2e(\U_D)-2(r-1)(n-r)|H|
+        +(p-n/4)T+2rk|Y|.
+\]
+Write $F_l$ for the number of edges of a union of $l$ stars.
+Adding the next star contributes a regular subgraph on $u_{l+1}-u_l$
+words. Each new word also has $rl$ neighbors in the preceding union.
+Consequently
+\[
+ \frac{2(F_{l+1}-F_l)}{u_{l+1}-u_l}
+ =(r-1)(n-l-r)+2rl=p-r(r-1)+(r+1)l.
+\]
+For $l\le\max(k,d)$ the difference from $p$ is at most $n/100$,
+and $2rk,2r(r-1)\le n/100$. Use
+$u_k-u_d=|H|-|Y|+m-u_d$ and $|u_k-u_d|\le T+s$.
+Comparing with a union of $d$ stars edited by $s$ words gives
+$2M(n,r,m)\ge2F_d-2rns$. Substitution proves \eqref{coarse}.
+
+One always has $T_d(X)\le T$. Indeed enlarge or shrink $D$ to a
+$d$-set by inclusion. The new union differs from $\U_D$ in
+$|u_k-u_d|\le T+s$ words, so its symmetric difference with $X$
+is at most $2T+s$. Subtract $s$ and divide by two. Thus
+\eqref{coarse} suffices if $T>32rs$. Otherwise $k=d$, since
+$|u_k-u_d|\le(32r+1)s<S/2$ whereas each increment up to
+$\max(k,d)$ is $\binom{n-l-1}{r-1}\ge S(1-l(r-1)/(n-1))\ge S/2$.
+We now need a sharper argument for $T\le32rs$.
+
+\section{Selecting a group of words at a prescribed scale}
+For a family $Z$ call an $(r-1)$-set a line and let its size be the
+number of words of $Z$ containing it. In a word $x$ a letter $i\in x$
+is active if the line $x\setminus\{i\}$ has size at least $\rho n$.
+The degree at $x$ is the sum of its $r$ line sizes minus $r$.
+
+\begin{lemma}\label{project}
+Suppose a nonempty subfamily $W$ of $Z$ has at least $\eta|Z|$
+words and every word of $W$ has at least $k$ active letters in $Z$,
+where $1\le k\le r$. Then the words of $W$ contain, between them,
+at least $\xi n^k$ distinct $k$-sets.
+\end{lemma}
+\begin{proof}
+There are at most $r|Z|/(\rho n)$ active lines by incidence counting.
+In $W$ remove all the words on any originally active line whose
+current positive size is less than $\eta\rho n/(2r)$, repeating
+while possible. Each such line is used at most once. At most
+$\eta|Z|/2$ words are removed. Every remaining word still has
+at least $k$ originally active lines, now each of size at least
+$\eta\rho n/(2r)$ in the remainder.
+
+Starting from one remaining word, successively mark $k$ letters.
+At each step choose an unmarked letter giving an originally active
+line, with a deterministic tie rule. Replace that letter by any
+extension of the line in the remainder, allowing the same letter,
+and mark the extension. The earlier marks are retained, so the
+sequence of choices gives distinct ordered lists of marked letters.
+Each final $k$-set accounts for at most $k!$ lists. The count is at
+least $(\eta\rho n/(2r))^k/k!\ge\xi n^k$.
+\end{proof}
+
+Put $\zeta=2^{-r}\xi$.
+For $0<|Z|<\zeta n^{l+1}$, Lemma~\ref{project} and
+$\binom r{l+1}\le2^r$ give
+\begin{equation}\label{sparse}
+ \av(Z)\le(l+1/16)n .
+\end{equation}
+Indeed, except on fewer than $\eta|Z|$ words, the degree is at
+most $(l+r\rho)n$. Each exceptional word contributes at most $rn$
+to the degree sum.
+
+For $A\subseteq Z$ let $L_Z(A)=e(Z)-e(Z\setminus A)$ be its
+removal cost.
+\begin{lemma}\label{remove}
+Suppose $1\le t\le |Z|\le 32r\delta_r n^{r-1}$.
+Choose $0\le l\le r-2$ with
+$\zeta n^l\le t<\zeta n^{l+1}$.
+Then some $t$-set $A$ of words of $Z$ satisfies
+\[
+ 2L_Z(A)/t\le(2r-3-l+3/8)n .
+\]
+\end{lemma}
+\begin{proof}
+The choice of $l$ exists since $\zeta<1$ and $32r\delta_r<\zeta$.
+Put $k=r-l-1\ge1$. Suppose the remaining family is $Z'$ and
+$q\ge t/(16r)$ words are still required. For each $k$-set $J$ write
+$Z'_J$ for the words containing $J$. Call $J$ heavy if $|Z'_J|>q$.
+There are fewer than $\xi n^k$ heavy sets, since
+\[
+ \#\{J:|Z'_J|>q\}
+ \le \frac{2^r\,32r\delta_r n^{r-1}}{q}
+ \le\frac{2^{r+9}r^2\delta_r}{\zeta}n^k<\xi n^k .
+\]
+
+If some word has fewer than $k$ active letters in $Z'$, remove
+just that word. Twice its cost divided by $n$ is at most
+$2(k-1+1/32)\le 2r-3-l+1/4$. Otherwise, by Lemma~\ref{project},
+fewer than $\eta|Z'|$ words can have all their $k$-sets heavy.
+Consequently the nonempty groups $Z'_J$ of size at most $q$
+have total size at least $(1-\eta)|Z'|$, counting multiplicities.
+
+Among these groups some group has mean degree in $Z'$ at most
+$(r-2+1/4)n$. Indeed $|Z'|<\zeta n^{r-1}$, so fewer than
+$\eta|Z'|$ exceptional words can have more than $r-2$ active
+letters. They account for at most $2^r\eta|Z'|$ incidences.
+The mean over all group incidences is at most
+\[
+ (r-2+1/32)n + rn\,2^r\eta/(1-\eta)<(r-2+1/4)n .
+\]
+Remove the indicated group. Each member has at most $kn$ neighbors
+outside it, since an exchange must remove a letter of $J$.
+Twice the loss is the sum of degrees in $Z'$ over the group plus
+the cut leaving it. Per removed word this costs at most
+$(r-2+1/4+k)n=(2r-3-l+1/4)n$ in doubled units.
+
+Each step removes between one and $q$ words. When $q<t/(16r)$
+delete any remaining $q$ words, at doubled cost at most
+$2rnq\le nt/8$. The costs telescope and prove the assertion.
+\end{proof}
+
+\section{Exchanging the two errors}
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to consider $k=d$ in the notation of Section 2 and
+$T\le32rs$. Let $t=\min(|H|,|Y|)>0$, since otherwise the
+conclusion is immediate. In the larger error set use
+Lemma~\ref{remove} to select $t$ words, and in the smaller take
+everything. Denote the selected parts by $H_0,Y_0$. By
+\eqref{sparse} for the smaller part,
+\[
+ \frac{2}{t}\{L_H(H_0)+L_Y(Y_0)\}
+ \le(2r-3+3/8+1/16)n .
+\]
+Remove $Y_0$ and fill $H_0$. Each filled word has at least
+$(r-1)(n-r)$ neighbors in $\U_D$. In counting the gain from
+these incidences we subtract one for each edge within $H_0$
+and one for each edge between $H_0$ and $H\setminus H_0$.
+This subtracts exactly $L_H(H_0)$. The edges lost from $Y_0$
+to $\U_D$ number at most $rdt$. The gain is therefore at least
+\[
+ [(r-1)(n-r)-rd]t-L_H(H_0)-L_Y(Y_0)>nt/4 ,
+\]
+using the dimension bound. Since $t\ge T_d(X)$ this and
+\eqref{coarse} finish the proof.
+\end{proof}
+
+\begin{corollary}\label{fast}
+For fixed $r\ge4$ and fixed $d\ge1$, when $s=O(n)$ and $n$ is
+large, every family of the indicated size that is not nested
+with any $\U_D$ has deficit greater than $n$.
+\end{corollary}
+\begin{proof}
+If $T>32rs$, \eqref{coarse} gives deficit greater than $n$ when
+$s\ge1$. At $s=0$, a bounded positive $T$ already forces $k=d$
+by the step size, and unbounded $T$ suffices by \eqref{coarse}.
+In the remaining case $T=O(n)$, $k=d$ and $t\ge1$. Each nonempty
+subfamily of either error set has average degree at most $17n/16$
+by \eqref{sparse} with $l=1$. Remove $t$ words of smallest current
+degree successively in the larger part, and take all words in the
+smaller part. The combined loss is at most $(17/16+17/32)nt$.
+The preceding exchange gains at least
+$(r-1-51/32-o(1))nt>n$.
+\end{proof}
+
+\section{A fixed-rank obstruction to signed orders}
+A signed lexicographic order fixes a coordinate order and chooses
+the preferred bit independently at each coordinate. A segment means
+an initial segment. Let $S(n,r,m)$ be the largest induced edge count
+of any such segment of size $m$.
+
+\begin{theorem}\label{fixed}
+For each fixed $r\ge4$ and all sufficiently large $n$, put
+$b=n-r$, $N=\binom{n-2}r$, $m=N+2b+1$ and $e_0=Nr(b-2)/2$.
+Then
+\begin{align*}
+ M(n,r,m)&=e_0+2b(b-1)+b^2+2b,\\
+ S(n,r,m)&=M(n,r,m)-(b-7).
+\end{align*}
+Every maximizer, up to relabeling, is
+\[
+ \binom{[n-2]}r\ \cup\
+ \{x\in\binom{[n]}r:[r-2]\subset x\}.
+\]
+\end{theorem}
+\begin{proof}
+By the complementary form of Theorem~\ref{main} every maximizer
+contains the face avoiding two positions $u,v$. Write $E$ for the
+$2b+1$ extra words, and $z$ for the number containing both $u,v$.
+The two classes meeting this pair in a singleton have sizes $x\ge y$.
+Each singleton word has $b-1$ neighbors in the face. The total
+edge count less $e_0+(b-1)(2b+1)$ is
+\[
+ e(E)-(b-1)z.
+\]
+
+For degree parameter $B$ let $L_B(s)$ be the number of adjacent
+pairs among the first $s$ edges of the complete graph on $B+1$
+points in ordinary lexicographic order. Theorem 1.8 of \cite{DGS}
+applies at either fixed rank $r$ or $r-1$, with intersection
+threshold one below the rank and four initial rows. In detail the
+size limit for rank $k$ on $w$ points is
+$\binom{w-k+2}2-\binom{w-k-2}2$. This covers $2b+1$ for both
+$(w,k)=(n,r),(n-2,r-1)$ for large $b$. Minimizing pairs with
+intersection less than $k-1$ maximizes adjacency. The ordinary
+segment fixes $k-2$ letters and then takes pairs. Hence
+$e(E)\le L_{b+1}(2b+1)=b^2+2b$ and each singleton class is bounded
+by $L_b$ at its own size.
+
+For $z=0$ the two classes have at most $y$ joining edges since
+they form a matching across the classes. Then
+\[
+ e(E)\le L_b(x)+L_b(y)+y\le L_b(2b+1)=b^2+8.
+\]
+To see the last comparison, put $C(t)=t(t-1)/2$. The three successive
+row counts for $L_b$ are $C(t)$, $C(b)+C(t)+2t$ and
+$b^2-1+C(t)+4t$ with $t$ words in the current row. The difference
+in the comparison is $y(5-y)$ for $y\le2$, and
+$6+(b-y)(y-2)$ for $2\le y\le b$. A single ordinary segment
+in one class attains the bound.
+
+For $z\ge1$ the adjusted value is at most $b^2+b+1$, requiring
+$z=1$ for equality. Take one double word $U\cup\{u,v\}$ with
+$|U|=r-2$, and all its $b$ neighbors on each side. These give
+two cliques with a perfect matching, both joined to the double
+word. They attain the bound. Conversely with $z=1$, the double
+word has at most $\min(x,b)+\min(y,b)$ neighbors. For $1\le y\le b$,
+substitution of the row counts gives
+\[
+ b^2+2b-\{L_b(2b-y)+L_b(y)+y+b+y\}=y(b-y).
+\]
+For $y=0$ the upper bound is $L_b(2b)+b=b^2+b+3<b^2+2b$.
+Thus equality requires $x=y=b$ and all neighbors, proving uniqueness.
+
+Finally, a signed segment avoiding exact containment loses more
+than $n$ edges by Corollary~\ref{fast} and complementation. A
+segment containing the face cannot start with a preference for
+one. It would contain a full one branch since $m>\binom{n-1}{r-1}$.
+Even an inner letter belongs to at least $\binom{n-3}{r-2}$ words
+outside the face by including $u$ and omitting $v$. An outer letter
+has its entire star outside. Both counts exceed $2b+1$. The first
+preference must therefore be zero, and this whole segment fits
+in that branch since $m<\binom{n-1}r$. The coordinate must be
+$u$ or $v$ and $z=0$. Conversely, prefer zero at $u$ and then
+at $v$, and take the ordinary segment in the next class.
+This attains the single-class value, whose gap is $b-7$.
+\end{proof}
+
+\section{Scope and checks}
+The program \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/checks/star_nesting.py}{\texttt{star\_nesting.py}} checks the increments between
+successive unions in $75$ cases. It tests the projection identity,
+the exchange bound and the group cut in $900$ seeded instances each,
+and runs the line removal procedure on $675$ nonempty subfamilies.
+These small examples test individual steps independently of the
+dimension hypotheses.
+
+The same program counts the construction in Theorem~\ref{fixed}
+at rank four by direct exchanges. To find the best signed value,
+try each of the two first-bit preferences. If the segment fits in
+that branch, recurse there. Otherwise add the full branch score,
+the optimum in the other branch at the residual size and the
+crossing edges. Each residual word has $r$ neighbors in a full
+one branch and $n-r$ in a full zero branch. The recursion ends
+with zero edges at rank or corank zero. The table gives the
+construction minus this optimum.
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$n$ & 12&13&14&15&16&17&18&19&20\\
+\midrule
+Difference & 1&2&$-38$&4&5&6&7&8&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular at dimension fourteen the construction has $8220$
+edges and the best signed segment has $8258$. These comparisons
+do not establish the unrestricted optima in the table.
+
+Lean 4.34.1 checks $16$ declarations in \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/lean/UnionStars.lean}{\texttt{UnionStars.lean}}.
+They include the eigenvalue comparison, the mean and spectral
+estimates, the change in score on adjoining a star, the error
+inequalities, the line removal arithmetic and the three row
+calculations. The projection argument, combinatorial selection
+and full theorems remain written proofs.
+
+The dimension and window constants were chosen to keep the estimates
+elementary. The actual onset of exact nesting at small ranks and the
+largest uniform neighborhood of each union remain open here.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/Exact-Nesting-Near-Unions-of-Stars.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{DGS} S. Das, W. Gan and B. Sudakov,
+\href{https://people.math.ethz.ch/~sudakovb/erdos-rademacher-ekr.pdf}{\emph{The minimum number of disjoint pairs in set systems and related problems}},
+Combinatorica \textbf{36} (2016), 623--660.
+\bibitem{FKN} Y. Filmus, \emph{Friedgut--Kalai--Naor theorem for slices
+of the Boolean cube}, \href{https://arxiv.org/abs/1410.7834}{arXiv:1410.7834}.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}

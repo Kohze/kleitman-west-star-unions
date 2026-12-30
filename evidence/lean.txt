@@ -1,0 +1,22 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+62d6b2ed50b551fa05e91462f9d5b15db4867d5a0c77d0ada58f99c99a580edf  UnionStars.lean
+'UnionStars.laplaceMember' depends on axioms: [propext, Quot.sound]
+'UnionStars.secondEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.conditionalMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.linearMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.spectralMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.newStar' depends on axioms: [propext, Quot.sound]
+'UnionStars.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.smallDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.groupCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionStars.shortSplit' depends on axioms: [propext, Quot.sound]
+'UnionStars.longSplit' depends on axioms: [propext, Quot.sound]
+'UnionStars.doubleSplit' depends on axioms: [propext, Quot.sound]
+'UnionStars.finalGap' depends on axioms: [propext, Quot.sound]
+
+replaying CubeReview.UnionStars
+Exit status 0

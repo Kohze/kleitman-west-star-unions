@@ -1,0 +1,74 @@
+{
+  "tests": {
+    "stars": 75,
+    "exchanges": 900,
+    "projections": 900,
+    "groups": 900,
+    "peels": 675
+  },
+  "rank_four": [
+    {
+      "n": 12,
+      "m": 227,
+      "construction": 2712,
+      "signed": 2711,
+      "difference": 1
+    },
+    {
+      "n": 13,
+      "m": 349,
+      "construction": 4863,
+      "signed": 4861,
+      "difference": 2
+    },
+    {
+      "n": 14,
+      "m": 516,
+      "construction": 8220,
+      "signed": 8258,
+      "difference": -38
+    },
+    {
+      "n": 15,
+      "m": 738,
+      "construction": 13233,
+      "signed": 13229,
+      "difference": 4
+    },
+    {
+      "n": 16,
+      "m": 1026,
+      "construction": 20452,
+      "signed": 20447,
+      "difference": 5
+    },
+    {
+      "n": 17,
+      "m": 1392,
+      "construction": 30537,
+      "signed": 30531,
+      "difference": 6
+    },
+    {
+      "n": 18,
+      "m": 1849,
+      "construction": 44268,
+      "signed": 44261,
+      "difference": 7
+    },
+    {
+      "n": 19,
+      "m": 2411,
+      "construction": 62555,
+      "signed": 62547,
+      "difference": 8
+    },
+    {
+      "n": 20,
+      "m": 3093,
+      "construction": 86448,
+      "signed": 86439,
+      "difference": 9
+    }
+  ]
+}

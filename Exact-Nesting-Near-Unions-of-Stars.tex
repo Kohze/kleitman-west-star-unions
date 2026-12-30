@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Nesting near unions of stars}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -34,7 +34,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -421,7 +421,7 @@ This attains the single-class value, whose gap is $b-7$.
 \end{proof}
 
 \section{Scope and checks}
-The program \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/checks/star_nesting.py}{\texttt{star\_nesting.py}} checks the increments between
+The program \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/checks/star_nesting.py}{\texttt{star\_nesting.py}} checks the increments between
 successive unions in $75$ cases. It tests the projection identity,
 the exchange bound and the group cut in $900$ seeded instances each,
 and runs the line removal procedure on $675$ nonempty subfamilies.
@@ -450,7 +450,7 @@ In particular at dimension fourteen the construction has $8220$
 edges and the best signed segment has $8258$. These comparisons
 do not establish the unrestricted optima in the table.
 
-Lean 4.34.1 checks $16$ declarations in \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/lean/UnionStars.lean}{\texttt{UnionStars.lean}}.
+Lean 4.34.1 checks $16$ declarations in \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/lean/UnionStars.lean}{\texttt{UnionStars.lean}}.
 They include the eigenvalue comparison, the mean and spectral
 estimates, the change in score on adjoining a star, the error
 inequalities, the line removal arithmetic and the three row
@@ -464,10 +464,10 @@ largest uniform neighborhood of each union remain open here.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/Exact-Nesting-Near-Unions-of-Stars.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/Exact-Nesting-Near-Unions-of-Stars.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}

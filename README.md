@@ -1,21 +1,25 @@
 # Exact nesting near unions of stars in the Kleitman-West problem
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-star-unions/releases/download/v1.0.0/Exact-Nesting-Near-Unions-of-Stars.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/Exact-Nesting-Near-Unions-of-Stars.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/Exact-Nesting-Near-Unions-of-Stars.bib) · [Download all files](https://github.com/Kohze/kleitman-west-star-unions/releases/download/v1.0.0/Exact-Nesting-Near-Unions-of-Stars-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-star-unions/releases/download/v1.1.0/Exact-Nesting-Near-Unions-of-Stars.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/Exact-Nesting-Near-Unions-of-Stars.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/Exact-Nesting-Near-Unions-of-Stars.bib) · [Download all files](https://github.com/Kohze/kleitman-west-star-unions/releases/download/v1.1.0/Exact-Nesting-Near-Unions-of-Stars-source.zip)
 
 At fixed rank we prove exact nesting around the size of the family of all sets meeting a prescribed set of points. Both the allowable proportion of prescribed points and the window in units of n to the power r−1 are explicit. The edge deficit bounds the number of replacements needed to reach a nested family.
 
 The nesting argument is self-contained and gives conservative constants. The application to signed orders uses Theorem 1.8 of Das, Gan and Sudakov and holds at every fixed rank at least four for sufficiently large ground sets.
 
+## Changes in v1.1.0
+
+Updates source and verification references for this edition. The mathematical statements are unchanged. [Previous edition](https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The Lean module checks the spectral arithmetic, star increments, the coarse comparison, the exchange estimate and the row identities. The selection and counting arguments remain written proofs.
 
-[UnionStars.lean](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/lean/UnionStars.lean) (16)
+[UnionStars.lean](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/lean/UnionStars.lean) (16)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.0.0/evidence/lean.txt) records 16 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-star-unions/blob/v1.1.0/evidence/lean.txt) records 16 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
